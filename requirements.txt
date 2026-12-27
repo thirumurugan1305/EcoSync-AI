@@ -1,0 +1,10 @@
+# EcoSync AI - M1, M2 & M3 Dependencies
+# Free, open-source Python packages only.
+
+numpy>=2.0.0
+pandas>=2.2.0
+pydantic>=2.10.0
+PyYAML>=6.0.0
+plotly>=6.0.0
+streamlit>=1.40.0
+pytest>=8.0.0

@@ -1,0 +1,54 @@
+# EcoSync AI - M1 Default Configuration
+# NOTE: All workload and environmental parameters below produce SYNTHETIC data
+# for simulation and testing. They do not represent actual measurements from
+# Indian data centres or real utility tariffs.
+
+simulation:
+  seed: 42
+  num_slots: 24                  # e.g., 24 slots of 60 minutes = 24 hours
+  slot_duration_minutes: 60
+  start_timestamp: "2027-01-15T00:00:00"
+  max_power_kw: 500.0            # Facility IT power budget per slot (kW)
+  total_gpus: 64                 # Total GPU accelerators available
+  total_cpu_cores: 512           # Total CPU cores available
+  total_memory_gb: 2048.0        # Total system RAM (GB)
+
+workloads:
+  num_jobs: 30
+  urgent_ratio: 0.35             # Target fraction of urgent workloads
+  default_arrival_window_slots: 18
+  type_weights:
+    training: 0.25
+    inference: 0.30
+    fine_tuning: 0.20
+    data_preprocessing: 0.15
+    batch_evaluation: 0.10
+  duration_range_slots: [1, 6]
+  gpu_range: [1, 8]
+  cpu_cores_per_gpu: 8
+  memory_gb_per_gpu: 32.0
+  power_kw_per_gpu: 0.45         # Synthetic per-GPU + host power draw (kW)
+  flexible_slack_range_slots: [2, 8]
+
+environment:
+  data_label: "SYNTHETIC_MODEL_DATA"
+  base_electricity_price: 6.5    # Synthetic tariff units per kWh
+  price_amplitude: 2.5
+  base_carbon_intensity: 520.0   # Synthetic gCO2eq/kWh
+  carbon_amplitude: 160.0
+  base_temperature_c: 28.0       # Synthetic ambient temperature (°C)
+  temp_amplitude: 7.0
+  base_humidity_pct: 55.0        # Synthetic relative humidity (%)
+  humidity_amplitude: 15.0
+  base_cooling_water_l_per_kwh: 1.4  # Synthetic WUE factor (L/kWh)
+  base_renewable_pct: 30.0       # Synthetic renewable share (%)
+  renewable_peak_pct: 45.0
+
+scheduler:
+  carbon_weight: 0.30
+  water_weight: 0.20
+  power_weight: 0.20
+  cost_weight: 0.20
+  efficiency_weight: 0.10
+  starvation_aging_weight: 0.05  # Per-job waiting/deferral penalty (key kept for compatibility)
+  enforce_deadlines: true

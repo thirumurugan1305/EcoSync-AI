@@ -1,0 +1,360 @@
+/* EcoSync AI — Light-Mode Design System Stylesheet (M3)
+ * Follows design_reference/final_design/ecosync_ai_design_system.md
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Mulish:wght@600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --eco-primary: #004526;
+    --eco-primary-container: #1B5E3A;
+    --eco-sidebar: #183D28;
+    --eco-sidebar-hover: #224E35;
+    --eco-sidebar-text: #F2F7F3;
+    --eco-sidebar-muted: #C8DED0;
+    --eco-accent: #B8E635;
+    --eco-on-accent: #122B1C;
+    --eco-accent-soft: #EEF8D6;
+    --eco-bg: #F8FAF4;
+    --eco-card: #FFFFFF;
+    --eco-surface-low: #F2F4EF;
+    --eco-border: #DCE5DB;
+    --eco-text: #191C19;
+    --eco-text-muted: #404942;
+    --eco-success: #15803D;
+    --eco-success-bg: #DCFCE7;
+    --eco-warning: #B45309;
+    --eco-warning-bg: #FEF3C7;
+    --eco-info: #0369A1;
+    --eco-info-bg: #E0F2FE;
+    --eco-error: #BA1A1A;
+    --eco-error-bg: #FFDAD6;
+}
+
+/* Global canvas & typography */
+html, body, [data-testid="stAppViewContainer"], .stApp {
+    background-color: var(--eco-bg) !important;
+    color: var(--eco-text) !important;
+    font-family: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif !important;
+}
+
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+/* Main workspace padding (24px) */
+.block-container {
+    padding-top: 1.25rem !important;
+    padding-bottom: 2rem !important;
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+    max-width: 100% !important;
+}
+
+/* Native Streamlit button styling in main workspace */
+[data-testid="stAppViewContainer"] .stButton > button[kind="primary"],
+[data-testid="stAppViewContainer"] .stFormSubmitButton > button[kind="primary"] {
+    background-color: var(--eco-primary) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--eco-primary) !important;
+    border-radius: 9999px !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stAppViewContainer"] .stButton > button[kind="primary"]:hover,
+[data-testid="stAppViewContainer"] .stFormSubmitButton > button[kind="primary"]:hover {
+    background-color: var(--eco-primary-container) !important;
+}
+
+[data-testid="stAppViewContainer"] .stDownloadButton > button {
+    background-color: var(--eco-accent) !important;
+    color: var(--eco-on-accent) !important;
+    border: 1px solid #9EC928 !important;
+    border-radius: 9999px !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stAppViewContainer"] label,
+[data-testid="stAppViewContainer"] [data-testid="stWidgetLabel"] p {
+    color: var(--eco-text) !important;
+    font-weight: 600 !important;
+}
+
+/* Fixed-width 240px forest-green sidebar */
+section[data-testid="stSidebar"] {
+    background-color: var(--eco-sidebar) !important;
+    color: var(--eco-sidebar-text) !important;
+    width: 240px !important;
+    min-width: 240px !important;
+    border-right: 1px solid #12301F;
+}
+
+section[data-testid="stSidebar"] * {
+    color: var(--eco-sidebar-text);
+}
+
+/* Sidebar navigation buttons */
+section[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+    background-color: transparent;
+    color: var(--eco-sidebar-muted) !important;
+    border: none;
+    border-radius: 9999px;
+    padding: 0.55rem 0.9rem;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+
+section[data-testid="stSidebar"] .stButton > button:hover {
+    background-color: var(--eco-sidebar-hover);
+    color: #FFFFFF !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+    background-color: var(--eco-accent) !important;
+    color: var(--eco-on-accent) !important;
+    font-weight: 700 !important;
+}
+
+/* Top header bar (72px) */
+.eco-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 60px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--eco-border);
+}
+
+.eco-topbar-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.eco-page-title {
+    font-family: 'Mulish', 'Segoe UI', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 28px;
+    letter-spacing: -0.25px;
+    color: var(--eco-text);
+    margin: 0;
+}
+
+.eco-pill-synthetic {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--eco-accent-soft);
+    color: var(--eco-on-accent);
+    border: 1px solid #D3E6A8;
+    border-radius: 9999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.eco-pill-timestamp {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--eco-card);
+    color: var(--eco-text-muted);
+    border: 1px solid var(--eco-border);
+    border-radius: 9999px;
+    padding: 4px 12px;
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.eco-user-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--eco-card);
+    border: 1px solid var(--eco-border);
+    border-radius: 9999px;
+    padding: 4px 14px 4px 6px;
+}
+
+.eco-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 9999px;
+    background-color: var(--eco-primary);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Mulish', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Cards (16px radius, subtle 1px sage border) */
+.eco-card {
+    background-color: var(--eco-card);
+    border: 1px solid var(--eco-border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 2px rgba(25, 28, 25, 0.03);
+    margin-bottom: 16px;
+}
+
+.eco-card-featured {
+    background-color: var(--eco-primary-container);
+    border: 1px solid var(--eco-primary);
+    border-radius: 16px;
+    padding: 18px 20px;
+    color: #FFFFFF;
+    margin-bottom: 16px;
+}
+
+.eco-card-title {
+    font-family: 'Mulish', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--eco-text);
+    margin: 0 0 4px 0;
+}
+
+.eco-card-subtitle {
+    font-size: 12px;
+    color: var(--eco-text-muted);
+    margin: 0 0 12px 0;
+}
+
+/* KPI Card */
+.eco-kpi-card {
+    background-color: var(--eco-card);
+    border: 1px solid var(--eco-border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    height: 100%;
+    box-sizing: border-box;
+    transition: border-color 120ms ease-out;
+}
+
+.eco-kpi-card.featured {
+    background-color: var(--eco-primary-container);
+    border-color: var(--eco-primary);
+    color: #FFFFFF;
+}
+
+.eco-kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--eco-text-muted);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.eco-kpi-card.featured .eco-kpi-label {
+    color: #D1E7D8;
+}
+
+.eco-kpi-value {
+    font-family: 'Mulish', sans-serif;
+    font-size: clamp(18px, 1.45vw, 25px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+    font-variant-numeric: tabular-nums;
+    color: var(--eco-text);
+}
+
+.eco-kpi-card.featured .eco-kpi-value {
+    color: #FFFFFF;
+}
+
+.eco-kpi-unit {
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 3px;
+    white-space: nowrap;
+}
+
+.eco-kpi-sub {
+    font-size: 12px;
+    color: var(--eco-text-muted);
+    margin-top: 6px;
+}
+
+.eco-kpi-card.featured .eco-kpi-sub {
+    color: #C8DED0;
+}
+
+/* Status pills */
+.eco-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+}
+
+.eco-badge-completed { background: var(--eco-success-bg); color: #14532D; }
+.eco-badge-running { background: var(--eco-info-bg); color: #0C4A6E; }
+.eco-badge-deferred { background: var(--eco-warning-bg); color: #78350F; }
+.eco-badge-rejected { background: var(--eco-error-bg); color: #93000A; }
+.eco-badge-urgent { background: var(--eco-error-bg); color: #93000A; }
+.eco-badge-flexible { background: var(--eco-success-bg); color: #14532D; }
+.eco-badge-lime { background: var(--eco-accent); color: var(--eco-on-accent); }
+
+.eco-mono {
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Policy / Callout boxes */
+.eco-callout-urgent {
+    background-color: var(--eco-surface-low);
+    border: 1px solid var(--eco-border);
+    border-left: 4px solid var(--eco-error);
+    border-radius: 12px;
+    padding: 12px 16px;
+}
+
+.eco-callout-flexible {
+    background-color: var(--eco-accent-soft);
+    border: 1px solid #D3E6A8;
+    border-left: 4px solid var(--eco-primary);
+    border-radius: 12px;
+    padding: 12px 16px;
+}
+
+/* Empty state */
+.eco-empty-state {
+    background-color: var(--eco-card);
+    border: 1px dashed #C0C9BF;
+    border-radius: 16px;
+    padding: 36px 24px;
+    text-align: center;
+    margin: 16px 0;
+}
+
+@media (max-width: 960px) {
+    .block-container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+    .eco-kpi-value {
+        font-size: 24px;
+        line-height: 30px;
+    }
+}
